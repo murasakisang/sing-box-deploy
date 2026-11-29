@@ -1,0 +1,21 @@
+[Unit]
+Description=sing-box Hysteria2
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=sing-box
+Group=sing-box
+ExecStartPre=/usr/local/bin/sing-box check -c /etc/sing-box/config.json
+ExecStart=/usr/local/bin/sing-box run -c /etc/sing-box/config.json
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
